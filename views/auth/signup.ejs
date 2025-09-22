@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="/signup.css">
+</head>
+
+<body>
+  <div class="signup-wrapper">
+    <div class="signup-box">
+      <h2>Create Account</h2>
+      <!-- Error messages -->
+      <%- include ('../partials/errorAuth.ejs') %>
+      <form action="/signup" method="POST">
+        <div class="input-group">
+          <input type="text" 
+                 name="name"
+                 value="<%= oldInput.name ? oldInput.name : '' %>" 
+                 required>       
+          <label>Full Name</label>
+        </div>
+        <div class="input-group">
+          <input type="email" 
+                 name="email" 
+                 value="<%= oldInput.email ? oldInput.email : '' %>"
+                 required>
+          <label>Email</label>
+        </div>
+        <div class="input-group">
+          <input type="password" 
+                 name="password"
+                 required>
+          <label>Password</label>
+        </div>
+        <div class="input-group">
+          <input type="password" 
+                 name="confirmPassword" 
+                 required>
+          <label>Confirm Password</label>
+        </div>
+        <button type="submit">Sign Up</button>
+        <p class="login-link">Already have an account? <a href="/login">Login</a></p>
+      </form>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,96 @@
+<style>
+  /* 🔹 Error Alert Styles */
+  .error-alert {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    padding: 15px 40px 15px 15px;
+    border-radius: 8px;
+    position: relative;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.5s ease-out;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .error-alert h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .error-alert ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .error-alert li {
+    margin-bottom: 5px;
+  }
+
+  /* 🔹 Close Button */
+  .close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #f5c6cb;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #721c24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, transform 0.2s, opacity 0.3s;
+  }
+
+  .close-btn:hover {
+    background: #e4aeb4;
+    color: #491217;
+    transform: scale(1.1);
+  }
+
+  .fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  /* 🔹 Animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<!-- 🔹 Error Box -->
+<% if (typeof errors !== "undefined" && errors.length > 0) { %>
+  <div class="error-alert" role="alert" id="errorBox">
+    <h3>There were some problems:</h3>
+    <ul>
+      <% errors.forEach((error) => { %>
+        <li><%= error %></li>
+      <% }) %>
+    </ul>
+    <button class="close-btn" aria-label="Close alert" onclick="closeError()">×</button>
+  </div>
+<% } %>
+
+<script>
+  // 🔹 Smooth fade-out on close
+  function closeError() {
+    const errorBox = document.getElementById("errorBox");
+    errorBox.classList.add("fade-out");
+    setTimeout(() => errorBox.remove(), 500);
+  }
+</script>

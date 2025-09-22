@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pretty Login Page</title>
+    <link rel="stylesheet" href="/login.css">
+</head>
+<body>
+  <div class="login-wrapper">
+    <div class="login-box">
+      <h2>Welcome Back</h2>
+      <%- include('../partials/errorAuth.ejs') %>
+      <form action="/login" method="POST">
+        <div class="input-group">
+          <input 
+            type="email" 
+            name="email" 
+            value="<%= oldInput ? oldInput.email : '' %>" 
+            required>
+          <label>Email</label>
+        </div>
+        <div class="input-group">
+          <input 
+            type="password" 
+            name="password" 
+            required>
+          <label>Password</label>
+        </div>
+        <input type="submit" class="login" value="Log in">
+        <p class="signup-link">
+          Don't have an account? <a href="/signup">Sign Up</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
