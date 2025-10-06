@@ -1,4 +1,4 @@
-/* 🔹 Global Reset */
+/* 🌐 Global Reset */
 * {
   margin: 0;
   padding: 0;
@@ -6,53 +6,59 @@
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* 🔹 Background */
+/* 🌈 Background */
 body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
   background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
+  color: #fff;
   text-align: center;
+  padding: 20px;
 }
 
-/* 🔹 Hero Section */
+/* 💎 Hero Section */
 .hero {
-  background: rgba(255, 255, 255, 0.1);
-  padding: 40px;
-  border-radius: 12px;
-  backdrop-filter: blur(6px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-  animation: fadeIn 1s ease-in-out;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 40px 50px;
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.9s ease-in-out;
+  max-width: 600px;
+  width: 100%;
 }
 
 .hero h1 {
   font-size: 2.5rem;
   margin-bottom: 15px;
+  line-height: 1.2;
 }
 
 .hero p {
   font-size: 1.2rem;
   margin-bottom: 25px;
+  opacity: 0.9;
 }
 
-/* 🔹 Buttons */
+/* 🎨 Buttons */
 .btn {
   display: inline-block;
   margin: 8px;
-  padding: 12px 24px;
-  border-radius: 8px;
+  padding: 12px 26px;
+  border-radius: 10px;
   text-decoration: none;
-  color: white;
+  color: #fff;
   background: #4cafef;
   font-size: 1rem;
+  font-weight: 500;
   transition: all 0.3s ease;
 }
 
 .btn:hover {
   background: #2196f3;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 .logout-btn {
@@ -63,8 +69,48 @@ body {
   background: #c0392b;
 }
 
-/* 🔹 Animation */
+/* ✨ Fade-in Animation */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .hero {
+    padding: 30px 25px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 25px 20px;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+  }
 }

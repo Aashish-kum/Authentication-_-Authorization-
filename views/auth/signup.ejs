@@ -1,51 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up</title>
-    <link rel="stylesheet" href="/signup.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | My App</title>
+
+
+  <!-- 🌈 Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- 🎨 External CSS -->
+  <link rel="stylesheet" href="/signup.css">
 </head>
 
 <body>
   <div class="signup-wrapper">
     <div class="signup-box">
-      <h2>Create Account</h2>
-      <!-- Error messages -->
-      <%- include ('../partials/errorAuth.ejs') %>
-      <form action="/signup" method="POST">
+      <h2>Create Account 👋</h2>
+
+      <!-- 🔔 Error Message Partial -->
+      <%- include('../partials/errorAuth.ejs') %>
+
+      <form action="/signup" method="POST" autocomplete="off">
+
+        <!-- User Name -->
         <div class="input-group">
-          <input type="text" 
-                 name="name"
-                 value="<%= oldInput.name ? oldInput.name : '' %>" 
-                 required>       
-          <label>Full Name</label>
+          <input
+            type="text"
+            name="name"
+            id="name"
+            value="<%= oldInput ? oldInput.name : '' %>"
+            required
+          />
+          <label for="name">Name</label>
         </div>
+
+        <!-- 📧 Email -->
         <div class="input-group">
-          <input type="email" 
-                 name="email" 
-                 value="<%= oldInput.email ? oldInput.email : '' %>"
-                 required>
-          <label>Email</label>
+          <input
+            type="email"
+            name="email"
+            id="email"
+            value="<%= oldInput ? oldInput.email : '' %>"
+            required
+          />
+          <label for="email">Email</label>
         </div>
-        <div class="input-group">
-          <input type="password" 
-                 name="password"
-                 required>
-          <label>Password</label>
+
+        <!-- 🔒 Password -->
+        <div class="input-group password-group">
+          <input
+            type="password"
+            name="password"
+            id="password"
+            required
+          />
+          <label for="password">Password</label>
+          <span class="toggle-password" onclick="togglePassword()">👁️</span>
         </div>
-        <div class="input-group">
-          <input type="password" 
-                 name="confirmPassword" 
-                 required>
-          <label>Confirm Password</label>
+
+        <!-- ConfirmPassword -->
+        <div class="input-group password-group">
+          <input
+            type="password"
+            name="confirmPassword"
+            id="confirmPassword"
+            required
+          />
+          <label for="confirmPassword">Confirm Password</label>
+          <span class="confirmtoggle-password" onclick="confirmtogglePassword()">👁️</span>
         </div>
-        <button type="submit">Sign Up</button>
-        <p class="login-link">Already have an account? <a href="/login">Login</a></p>
+
+        <!-- 🚀 sign up Button -->
+        <button type="submit" class="login">Sign Up</button>
+
+        <!-- 🌐 login -->
+        <p class="login-link">
+          Already have an account? <a href="/login">Log In</a>
+        </p>
       </form>
     </div>
   </div>
-</body>
 
+  <!-- 💡 Password Toggle Script -->
+  <script>
+    function togglePassword() {
+      const password = document.getElementById("password");
+      const toggle = document.querySelector(".toggle-password");
+      if (password.type === "password") {
+        password.type = "text";
+        toggle.textContent = "🙈";
+      } else {
+        password.type = "password";
+        toggle.textContent = "👁️";
+      }
+    }
+
+    function confirmtogglePassword() {
+      const password = document.getElementById("password");
+      const toggle = document.querySelector(".confirmtoggle-password");
+      if (password.type === "password") {
+        password.type = "text";
+        toggle.textContent = "🙈";
+      } else {
+        password.type = "password";
+        toggle.textContent = "👁️";
+      }
+    }
+  </script>
+</body>
 </html>
